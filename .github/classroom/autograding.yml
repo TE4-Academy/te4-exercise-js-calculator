@@ -1,0 +1,100 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Test 1 - HTML struktur
+      id: test-1-html-struktur
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 1 - HTML struktur
+        setup-command: ''
+        command: 'grep -q "calculator" index.html && grep -q "display" index.html && grep -q "data-number" index.html'
+        timeout: 10
+        max-score: 1
+    - name: Test 2 - CSS Grid Layout
+      id: test-2-css-grid-layout
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 2 - CSS Grid Layout
+        setup-command: ''
+        command: 'grep -q "grid-template-columns" style.css && grep -q "grid-template-rows" style.css'
+        timeout: 10
+        max-score: 1
+    - name: Test 3 - JavaScript Event Listeners
+      id: test-3-javascript-event-listeners
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 3 - JavaScript Event Listeners
+        setup-command: ''
+        command: 'grep -q "addEventListener" script.js && grep -q "calculator" script.js'
+        timeout: 10
+        max-score: 1
+    - name: Test 4 - Number Handling Functions
+      id: test-4-number-handling-functions
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 4 - Number Handling Functions
+        setup-command: ''
+        command: 'grep -q "handleNumber" script.js && grep -q "currentNumber" script.js'
+        timeout: 10
+        max-score: 1
+    - name: Test 5 - Operator Functions
+      id: test-5-operator-functions
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 5 - Operator Functions
+        setup-command: ''
+        command: 'grep -q "handleOperator" script.js && grep -q "operator" script.js'
+        timeout: 10
+        max-score: 2
+    - name: Test 6 - Calculate Function
+      id: test-6-calculate-function
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 6 - Calculate Function
+        setup-command: ''
+        command: 'grep -q "calculate" script.js && grep -q "switch" script.js'
+        timeout: 10
+        max-score: 2
+    - name: Test 7 - Error Handling
+      id: test-7-error-handling
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 7 - Error Handling
+        setup-command: ''
+        command: 'grep -q "Division med noll\|divide.*0" script.js'
+        timeout: 10
+        max-score: 1
+    - name: Test 8 - Keyboard Support
+      id: test-8-keyboard-support
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 8 - Keyboard Support
+        setup-command: ''
+        command: 'grep -q "keydown" script.js && grep -q "key" script.js'
+        timeout: 10
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-1-HTML-STRUKTUR_RESULTS: "${{steps.test-1-html-struktur.outputs.result}}"
+        TEST-2-CSS-GRID-LAYOUT_RESULTS: "${{steps.test-2-css-grid-layout.outputs.result}}"
+        TEST-3-JAVASCRIPT-EVENT-LISTENERS_RESULTS: "${{steps.test-3-javascript-event-listeners.outputs.result}}"
+        TEST-4-NUMBER-HANDLING-FUNCTIONS_RESULTS: "${{steps.test-4-number-handling-functions.outputs.result}}"
+        TEST-5-OPERATOR-FUNCTIONS_RESULTS: "${{steps.test-5-operator-functions.outputs.result}}"
+        TEST-6-CALCULATE-FUNCTION_RESULTS: "${{steps.test-6-calculate-function.outputs.result}}"
+        TEST-7-ERROR-HANDLING_RESULTS: "${{steps.test-7-error-handling.outputs.result}}"
+        TEST-8-KEYBOARD-SUPPORT_RESULTS: "${{steps.test-8-keyboard-support.outputs.result}}"
+      with:
+        runners: test-1-html-struktur,test-2-css-grid-layout,test-3-javascript-event-listeners,test-4-number-handling-functions,test-5-operator-functions,test-6-calculate-function,test-7-error-handling,test-8-keyboard-support
